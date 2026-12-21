@@ -10,6 +10,7 @@ interface Props {
   href?: string;
   featured?: boolean;
   soldOut?: boolean;
+  urgencyLabel?: string;
   comingSoon?: boolean;
   past?: boolean;
   dateStart?: string;
@@ -27,6 +28,7 @@ const {
   href = '#',
   featured = false,
   soldOut = false,
+  urgencyLabel,
   comingSoon = false,
   past = false,
   dateStart,
@@ -62,6 +64,14 @@ const showSoonBadge = !soldOut && !past && !dateLabel && comingSoon;
     <div class="absolute top-4 left-4 z-10">
       <span class="px-3 py-1 rounded-full bg-[var(--color-charcoal)]/75 backdrop-blur-sm text-white text-xs font-semibold tracking-wide">
         ✓ Vivida
+      </span>
+    </div>
+  )}
+
+  {urgencyLabel && !soldOut && !past && (
+    <div class="absolute top-4 right-4 z-10">
+      <span class="px-3 py-1 rounded-full bg-[var(--color-bordo)] text-white text-xs font-semibold tracking-wide shadow-md">
+        {urgencyLabel}
       </span>
     </div>
   )}

@@ -11,6 +11,7 @@ export interface Trip {
   featured?: boolean;
   comingSoon?: boolean;
   soldOut?: boolean;
+  urgencyLabel?: string;
   past?: boolean;
   dateStart?: string;
   dateEnd?: string;
@@ -22,7 +23,44 @@ export interface Trip {
 
 export const trips: Trip[] = [
   {
-    slug: 'pipa-brasil',
+    slug: 'pipa-febrero-2027',
+    title: 'Pipa',
+    destination: 'Pipa, Rio Grande do Norte',
+    country: 'Brasil',
+    duration: '7 días',
+    price: 'USD1.200',
+    image: '/images/trips/pipa.jpg',
+    tags: ['Playa', 'Surf', 'Drinks'],
+    featured: true,
+    comingSoon: true,
+    dateStart: '12 Febrero 2027',
+    dateEnd: '19 Febrero 2027',
+    urgencyLabel: '¡Quedan solo 4 cupos!',
+    description: 'Pipa es uno de los destinos más vibrantes del nordeste brasileño. Playas paradisíacas, surf, fiesta y una energía que te va a enamorar.',
+    highlights: ['Praia do Amor', 'Barrancas de Tibau do Sul', 'Vida nocturna', 'Surf y kitesurf'],
+    includes: ['Por confirmar'],
+    category: 'internacional',
+  },
+  {
+    slug: 'pipa-junio-2027',
+    title: 'Pipa',
+    destination: 'Pipa, Rio Grande do Norte',
+    country: 'Brasil',
+    duration: '7 días',
+    price: 'Desde USD1.350',
+    image: '/images/trips/pipa.jpg',
+    tags: ['Playa', 'Surf', 'Drinks'],
+    featured: true,
+    comingSoon: true,
+    dateStart: '1 Junio 2027',
+    dateEnd: '8 Junio 2027',
+    description: 'Pipa es uno de los destinos más vibrantes del nordeste brasileño. Playas paradisíacas, surf, fiesta y una energía que te va a enamorar.',
+    highlights: ['Praia do Amor', 'Barrancas de Tibau do Sul', 'Vida nocturna', 'Surf y kitesurf'],
+    includes: ['Por confirmar'],
+    category: 'internacional',
+  },
+  {
+    slug: 'pipa-noviembre-2026',
     title: 'Pipa',
     destination: 'Pipa, Rio Grande do Norte',
     country: 'Brasil',
@@ -30,9 +68,7 @@ export const trips: Trip[] = [
     price: 'U$D1.300',
     image: '/images/trips/pipa.jpg',
     tags: ['Playa', 'Surf', 'Drinks'],
-    featured: true,
-    comingSoon: true,
-    soldOut: true,
+    past: true,
     dateStart: '20 Noviembre 2026',
     dateEnd: '27 Noviembre 2026',
     description: 'Pipa es uno de los destinos más vibrantes del nordeste brasileño. Playas paradisíacas, surf, fiesta y una energía que te va a enamorar.',
@@ -68,8 +104,7 @@ export const trips: Trip[] = [
     price: 'USD450',
     image: '/images/trips/cordoba.jpg',
     tags: ['Wakeboard', 'Deporte', 'Naturaleza'],
-    featured: true,
-    comingSoon: true,
+    past: true,
     dateStart: '25 Septiembre 2026',
     dateEnd: '27 Septiembre 2026',
     description: 'Un finde en El Molino, Córdoba, para animarte a pararte arriba de la tabla. Wakeboard con clases de La Real en Molino Beach Wakepark, buena compañía y todo resuelto para que solo tengas que disfrutar.',
@@ -99,7 +134,7 @@ export const trips: Trip[] = [
     destination: 'Delta, Tigre, Buenos Aires',
     country: 'Argentina',
     duration: 'Experiencia en el día',
-    price: 'AR$160.000',
+    price: 'AR$360.000',
     image: '/images/trips/wake-sunset.jpg',
     imagePosition: 'center 20%',
     tags: ['Wakeboard', 'Lancha', 'Naturaleza'],
@@ -135,7 +170,13 @@ export const trips: Trip[] = [
 // Agregar acá cada vez que un viaje finaliza.
 export const pastDestinations: string[] = [
   'Buzios, Brasil',
+  'Córdoba, Argentina',
+  'Pipa, Brasil',
 ];
+
+// Nombre de la experiencia para consultas: incluye la fecha si la tiene.
+export const getTripLabel = ({ title, dateStart, dateEnd }: Trip) =>
+  dateStart ? `${title} (${dateEnd ? `${dateStart} – ${dateEnd}` : dateStart})` : title;
 
 export const getFeaturedTrips = () => trips.filter((t) => t.featured && !t.past);
 export const getTripBySlug = (slug: string) => trips.find((t) => t.slug === slug);

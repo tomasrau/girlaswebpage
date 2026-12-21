@@ -1,5 +1,8 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
+import { trips, getTripLabel } from '../../data/trips';
+
+const availableTrips = trips.filter((t) => !t.past);
 
 const contactMethods = [
   {
@@ -7,7 +10,7 @@ const contactMethods = [
     label: 'WhatsApp',
     value: '+54 9 11 6554-5919',
     href: 'https://wa.me/5491165545919',
-    description: 'Respondemos en menos de 2 horas',
+    description: 'Consultas, fechas y reservas',
   },
   {
     icon: 'email',
@@ -88,17 +91,6 @@ const contactMethods = [
               </a>
             ))}
           </div>
-
-          <!-- Response time -->
-          <div class="mt-8 p-5 rounded-[var(--radius-card)] bg-[var(--color-cream-dark)] border border-[var(--color-cream-dark)]">
-            <div class="flex items-center gap-2 mb-2">
-              <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span class="text-sm font-semibold text-[var(--color-charcoal)]">En línea</span>
-            </div>
-            <p class="text-[var(--color-charcoal-mid)] text-sm">
-              Tiempo de respuesta promedio: <strong class="text-[var(--color-charcoal)]">menos de 2 horas</strong> en días hábiles.
-            </p>
-          </div>
         </div>
 
         <!-- Contact form -->
@@ -108,7 +100,7 @@ const contactMethods = [
               Envianos un mensaje
             </h2>
             <p class="text-[var(--color-charcoal-mid)] text-sm mb-8">
-              Contanos qué experiencia te interesa y te contactamos con toda la información.
+              Contanos qué experiencia te interesa y mandanos el mensaje por WhatsApp.
             </p>
 
             <form id="contact-form" class="space-y-5" novalidate>
@@ -128,13 +120,12 @@ const contactMethods = [
                 </div>
                 <div>
                   <label for="email" class="block text-sm font-medium text-[var(--color-charcoal)] mb-1.5">
-                    Email <span class="text-[var(--color-coral)]">*</span>
+                    Email
                   </label>
                   <input
                     type="email"
                     id="email"
                     name="email"
-                    required
                     placeholder="tu@email.com"
                     class="w-full px-4 py-3 rounded-xl border border-[var(--color-cream-dark)] bg-[var(--color-cream)] text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal-mid)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/30 focus:border-[var(--color-coral)]/50 transition-all"
                   />
@@ -164,14 +155,13 @@ const contactMethods = [
                   class="w-full px-4 py-3 rounded-xl border border-[var(--color-cream-dark)] bg-[var(--color-cream)] text-[var(--color-charcoal)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/30 focus:border-[var(--color-coral)]/50 transition-all appearance-none"
                 >
                   <option value="">Seleccioná una opción</option>
-                  <option value="patagonia">Patagonia Austral</option>
-                  <option value="mendoza">Retiro en Mendoza</option>
-                  <option value="colombia">Colombia Mágica</option>
-                  <option value="norte">Magia del Norte</option>
-                  <option value="iguazu">Selva & Cataratas</option>
-                  <option value="peru">Perú Místico</option>
-                  <option value="personalizado">Viaje personalizado</option>
-                  <option value="otro">Otro / consulta general</option>
+                  {availableTrips.map((trip) => (
+                    <option value={getTripLabel(trip)}>
+                      {getTripLabel(trip)}{trip.soldOut && ' · Agotado, lista de espera'}
+                    </option>
+                  ))}
+                  <option value="Viaje personalizado">Viaje personalizado</option>
+                  <option value="Consulta general">Otro / consulta general</option>
                 </select>
               </div>
 
@@ -194,11 +184,12 @@ const contactMethods = [
                 id="submit-btn"
                 class="w-full py-4 rounded-full bg-[var(--color-coral)] text-white font-semibold text-base hover:bg-[var(--color-coral-dark)] transition-all active:scale-[0.98] shadow-md hover:shadow-lg"
               >
-                Enviar mensaje
+                Enviar por WhatsApp
               </button>
 
-              <p id="form-success" class="hidden text-center text-green-600 font-medium py-2">
-                ✓ ¡Mensaje enviado! Te contactamos pronto.
+              <p id="form-success" role="status" class="hidden text-center text-green-700 font-medium py-2">
+                Se abrió WhatsApp: tocá enviar para que nos llegue.{' '}
+                <a id="form-wa-link" href="https://wa.me/5491165545919" target="_blank" rel="noopener noreferrer" class="underline">¿No se abrió?</a>
               </p>
             </form>
           </div>
@@ -210,27 +201,28 @@ const contactMethods = [
 
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
   const success = document.getElementById('form-success');
+  const fallback = document.getElementById('form-wa-link') as HTMLAnchorElement | null;
 
-  form?.addEventListener('submit', async (e) => {
+  form?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando...';
-    }
-    // TODO: Integrate with Formspree, EmailJS, or custom backend
-    await new Promise((r) => setTimeout(r, 1000));
-    form.reset();
-    if (submitBtn) {
-      submitBtn.textContent = 'Enviar mensaje';
-      submitBtn.disabled = false;
-    }
+    const data = new FormData(form);
+    const field = (name: string) => String(data.get(name) ?? '').trim();
+    const lines = [
+      `Hola! Soy ${field('name')}.`,
+      field('experience') && `Me interesa: ${field('experience')}`,
+      field('message'),
+      field('email') && `Email: ${field('email')}`,
+      field('phone') && `Teléfono: ${field('phone')}`,
+    ].filter(Boolean);
+    const url = `https://wa.me/5491165545919?text=${encodeURIComponent(lines.join('\n'))}`;
+
+    if (fallback) fallback.href = url;
     success?.classList.remove('hidden');
-    setTimeout(() => success?.classList.add('hidden'), 5000);
+    window.open(url, '_blank', 'noopener,noreferrer');
   });
 </script>

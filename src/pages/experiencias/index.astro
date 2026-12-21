@@ -2,7 +2,7 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import TripCard from '../../components/ui/TripCard.astro';
 import NewsletterSection from '../../components/sections/NewsletterSection.astro';
-import { trips } from '../../data/trips';
+import { trips, getTripLabel } from '../../data/trips';
 
 const WA_NUMBER = '5491165545919';
 const waHref = (title: string) =>
@@ -79,9 +79,10 @@ const filters = [
               image={trip.image}
               imagePosition={trip.imagePosition}
               tags={trip.tags}
-              href={waHref(trip.title)}
+              href={waHref(getTripLabel(trip))}
               featured={trip.featured}
               soldOut={trip.soldOut}
+              urgencyLabel={trip.urgencyLabel}
               comingSoon={trip.comingSoon}
               past={trip.past}
               dateStart={trip.dateStart}

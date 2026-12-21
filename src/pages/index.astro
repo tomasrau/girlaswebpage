@@ -5,7 +5,7 @@ import FeaturesSection from '../components/sections/FeaturesSection.astro';
 import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
 import NewsletterSection from '../components/sections/NewsletterSection.astro';
 import TripCard from '../components/ui/TripCard.astro';
-import { getFeaturedTrips } from '../data/trips';
+import { getFeaturedTrips, getTripLabel } from '../data/trips';
 
 const featuredTrips = getFeaturedTrips();
 ---
@@ -60,9 +60,10 @@ const featuredTrips = getFeaturedTrips();
             image={trip.image}
             imagePosition={trip.imagePosition}
             tags={trip.tags}
-            href={`https://wa.me/5491165545919?text=Hola!%20Quiero%20más%20info%20sobre%20el%20viaje%20a%20${encodeURIComponent(trip.title)}`}
+            href={`https://wa.me/5491165545919?text=Hola!%20Quiero%20más%20info%20sobre%20el%20viaje%20a%20${encodeURIComponent(getTripLabel(trip))}`}
             featured={trip.featured}
             soldOut={trip.soldOut}
+            urgencyLabel={trip.urgencyLabel}
             comingSoon={trip.comingSoon}
             past={trip.past}
             dateStart={trip.dateStart}
