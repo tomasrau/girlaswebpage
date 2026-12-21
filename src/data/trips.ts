@@ -83,7 +83,7 @@ export const trips: Trip[] = [
     destination: 'Perla Negra, Marcos Paz, Buenos Aires',
     country: 'Argentina',
     duration: 'Experiencia en el día',
-    price: 'AR$270.000',
+    price: 'AR$360.000',
     image: '/images/trips/enduro.jpg',
     tags: ['Moto/Cuatri', 'Enduro', 'Deporte extremo'],
     featured: true,
