@@ -172,6 +172,8 @@ export const pastDestinations: string[] = [
   'Buzios, Brasil',
   'Córdoba, Argentina',
   'Pipa, Brasil',
+  "Wake 'N Sunset",
+  'Masterclass Enduro',
 ];
 
 // Nombre de la experiencia para consultas: incluye la fecha si la tiene.
