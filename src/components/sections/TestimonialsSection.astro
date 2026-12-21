@@ -34,7 +34,7 @@ const APPS_SCRIPT_URL = import.meta.env.PUBLIC_APPS_SCRIPT_URL ?? '';
       </h2>
       <p class="text-[var(--color-charcoal-mid)] text-lg max-w-xl mx-auto">
         {hasData
-          ? `${metrics.total} viajera${metrics.total !== 1 ? 's' : ''} ya compartió su experiencia.`
+          ? `${metrics.total} ${metrics.total !== 1 ? 'viajeras ya compartieron' : 'viajera ya compartió'} su experiencia.`
           : 'Sé parte de la comunidad y contá tu historia.'}
       </p>
     </div>
@@ -81,7 +81,7 @@ const APPS_SCRIPT_URL = import.meta.env.PUBLIC_APPS_SCRIPT_URL ?? '';
     <!-- Cards grid or empty state -->
     {hasData ? (
       <>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8 items-start">
           {featured.map((t) => (
             <TestimonialCard
               name={t.name}

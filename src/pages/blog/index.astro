@@ -202,7 +202,7 @@ const APPS_SCRIPT_URL = import.meta.env.PUBLIC_APPS_SCRIPT_URL ?? '';
             </div>
 
             <!-- Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-12 items-start">
               {sorted.map((t) => (
                 <TestimonialCard
                   name={t.name}
@@ -679,7 +679,9 @@ const APPS_SCRIPT_URL = import.meta.env.PUBLIC_APPS_SCRIPT_URL ?? '';
   const initTab = ['articulos','resenas'].includes(location.hash.slice(1))
     ? location.hash.slice(1)
     : 'articulos';
-  switchTab(initTab);
+  // Se lee antes de switchTab, que reescribe la URL
+  const reviewFor = new URLSearchParams(location.search).get('resena');
+  switchTab(reviewFor === null ? initTab : 'resenas');
 
   // Tab bar shadow on scroll
   const tabBar = document.getElementById('tab-bar');
@@ -719,6 +721,13 @@ const APPS_SCRIPT_URL = import.meta.env.PUBLIC_APPS_SCRIPT_URL ?? '';
   closeSuccess?.addEventListener('click', closeDialog);
   backdrop?.addEventListener('click', closeDialog);
   dialog?.addEventListener('cancel', e => { e.preventDefault(); closeDialog(); });
+
+  // Enlace directo: /blog/?resena=<destino> abre el formulario con ese destino
+  if (reviewFor !== null) {
+    const select = document.getElementById('field-destination');
+    if ([...select.options].some(o => o.value === reviewFor)) select.value = reviewFor;
+    openDialog();
+  }
 
   // Stars
   const starBtns   = document.querySelectorAll('.star-btn');

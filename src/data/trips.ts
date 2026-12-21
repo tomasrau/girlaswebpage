@@ -13,6 +13,7 @@ export interface Trip {
   soldOut?: boolean;
   urgencyLabel?: string;
   past?: boolean;
+  reviewDestination?: string; // opción del formulario de reseñas (experiencias vividas)
   dateStart?: string;
   dateEnd?: string;
   description: string;
@@ -60,6 +61,25 @@ export const trips: Trip[] = [
     category: 'internacional',
   },
   {
+    slug: 'chapadmalal-diciembre-2026',
+    title: 'Surf Trip Chapadmalal',
+    destination: 'Chapadmalal, Buenos Aires',
+    country: 'Argentina',
+    duration: '3 días',
+    price: 'USD360',
+    image: '/images/trips/chapadmalal.jpg',
+    imagePosition: 'center',
+    tags: ['Surf', 'Playa', 'Grupo'],
+    past: true,
+    reviewDestination: 'Chapadmalal, Argentina',
+    dateStart: '12 Diciembre 2026',
+    dateEnd: '14 Diciembre 2026',
+    description: 'Tres días de surf en Chapadmalal, en grupo y junto al mar.',
+    highlights: ['Surf en Chapadmalal'],
+    includes: ['Por confirmar'],
+    category: 'aventura',
+  },
+  {
     slug: 'pipa-noviembre-2026',
     title: 'Pipa',
     destination: 'Pipa, Rio Grande do Norte',
@@ -69,6 +89,7 @@ export const trips: Trip[] = [
     image: '/images/trips/pipa.jpg',
     tags: ['Playa', 'Surf', 'Drinks'],
     past: true,
+    reviewDestination: 'Pipa, Brasil',
     dateStart: '20 Noviembre 2026',
     dateEnd: '27 Noviembre 2026',
     description: 'Pipa es uno de los destinos más vibrantes del nordeste brasileño. Playas paradisíacas, surf, fiesta y una energía que te va a enamorar.',
@@ -105,6 +126,7 @@ export const trips: Trip[] = [
     image: '/images/trips/cordoba.jpg',
     tags: ['Wakeboard', 'Deporte', 'Naturaleza'],
     past: true,
+    reviewDestination: 'Córdoba, Argentina',
     dateStart: '25 Septiembre 2026',
     dateEnd: '27 Septiembre 2026',
     description: 'Un finde en El Molino, Córdoba, para animarte a pararte arriba de la tabla. Wakeboard con clases de La Real en Molino Beach Wakepark, buena compañía y todo resuelto para que solo tengas que disfrutar.',
@@ -157,6 +179,7 @@ export const trips: Trip[] = [
     tags: ['Playa', 'Surf', 'Brasil'],
     featured: false,
     past: true,
+    reviewDestination: 'Buzios, Brasil',
     dateStart: '13 Junio 2026',
     dateEnd: '20 Junio 2026',
     description: 'Búzios fue nuestra primera experiencia grupal. Olas, sol, nuevas amigas y la energía que define lo que es viajar con Girlas.',
@@ -169,6 +192,7 @@ export const trips: Trip[] = [
 // Destinos ya realizados — se muestran en el formulario de reseñas.
 // Agregar acá cada vez que un viaje finaliza.
 export const pastDestinations: string[] = [
+  'Chapadmalal, Argentina',
   'Buzios, Brasil',
   'Córdoba, Argentina',
   'Pipa, Brasil',
